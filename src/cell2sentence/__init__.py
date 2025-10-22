@@ -16,3 +16,15 @@ from .workflows import (
     embed_cells,
     generate_cells
 )
+
+# GUI launcher (optional, requires gradio)
+def launch_gui(**kwargs):
+    """Launch the Cell2Sentence GUI (requires gradio)"""
+    try:
+        from .gui import launch_gui as _launch_gui
+        return _launch_gui(**kwargs)
+    except ImportError:
+        raise ImportError(
+            "GUI dependencies not installed. "
+            "Install with: pip install cell2sentence-enhanced[gui]"
+        )

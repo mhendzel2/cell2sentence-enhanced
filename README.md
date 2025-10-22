@@ -14,6 +14,15 @@ This is an improved version of the original [Cell2Sentence](https://github.com/v
 pip install cell2sentence-enhanced[all]
 ```
 
+### **Web-Based GUI (New!)**
+```bash
+# Launch the GUI - no coding required!
+c2s gui
+
+# Or with sharing enabled for remote access
+c2s gui --share
+```
+
 ### **Command Line Interface**
 ```bash
 # Quick start with sample data
@@ -52,6 +61,7 @@ tasks:
 
 ## 🎯 Key Improvements
 
+✅ **Web-Based GUI**: Beautiful interface, no coding required  
 ✅ **Simplified Installation**: Single pip command with optional dependencies  
 ✅ **Command Line Interface**: No coding required for common workflows  
 ✅ **Auto-preprocessing**: Intelligent data validation and preprocessing  
@@ -77,7 +87,28 @@ pip install -e .[dev]
 
 ## 🏃‍♂️ Quick Start
 
-### Option 1: Command Line (No Coding Required)
+### Option 1: Web GUI (Easiest - No Coding!)
+
+```bash
+# Install with GUI support
+pip install cell2sentence-enhanced[gui]
+
+# Launch the web interface
+c2s gui
+
+# Open your browser to http://127.0.0.1:7860
+# Upload your data, click buttons, done! 🎉
+```
+
+**GUI Features:**
+- 📤 Drag-and-drop file upload
+- ✅ Automatic data validation
+- 🔄 One-click preprocessing
+- 🧠 Cell type prediction
+- 📊 Interactive results display
+- 💾 Download predictions as CSV
+
+### Option 2: Command Line (No Coding Required)
 
 ```bash
 # Set up tutorial environment
@@ -96,7 +127,7 @@ c2s predict data/processed.h5ad --output predictions.csv
 c2s models
 ```
 
-### Option 2: Python API (Simple Functions)
+### Option 3: Python API (Simple Functions)
 
 ```python
 import cell2sentence as cs
@@ -115,9 +146,12 @@ validation = cs.validate_data("data/raw_counts.h5ad")
 if not validation['is_valid']:
     suggestions = cs.suggest_preprocessing("data/raw_counts.h5ad")
     print("Suggested preprocessing:", suggestions)
+
+# Launch GUI from Python
+cs.launch_gui()  # Opens web interface
 ```
 
-### Option 3: Configuration-driven Workflow
+### Option 4: Configuration-driven Workflow
 
 ```python
 # Load configuration and run workflow

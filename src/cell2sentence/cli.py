@@ -269,6 +269,36 @@ def version():
     from . import __version__
     console.print(f"Cell2Sentence Enhanced v{__version__}")
 
+@app.command()
+def gui(
+    share: bool = typer.Option(False, "--share", help="Create a public link for sharing"),
+    port: int = typer.Option(7860, "--port", help="Port to run the server on"),
+    host: str = typer.Option("127.0.0.1", "--host", help="Host address to bind to")
+):
+    """
+    Launch the Cell2Sentence web-based GUI
+    """
+    console.print("🎨 [bold blue]Launching Cell2Sentence Enhanced GUI...[/bold blue]")
+    
+    try:
+        from .gui import launch_gui
+        
+        if share:
+            console.print("🌐 [yellow]Creating public link for sharing...[/yellow]")
+        
+        console.print(f"📡 Server will run on http://{host}:{port}")
+        console.print("💡 Press Ctrl+C to stop the server")
+        
+        launch_gui(share=share, server_port=port, server_name=host)
+        
+    except ImportError as e:
+        console.print(f"❌ [red]GUI dependencies not installed: {e}[/red]")
+        console.print("Install GUI dependencies with: pip install cell2sentence-enhanced[gui]")
+        raise typer.Exit(1)
+    except Exception as e:
+        console.print(f"❌ [red]Failed to launch GUI: {e}[/red]")
+        raise typer.Exit(1)
+
 def main():
     """Main entry point for CLI"""
     app()
