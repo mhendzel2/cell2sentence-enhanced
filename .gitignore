@@ -8,6 +8,16 @@ tutorialdata
 calc
 figures
 
+# Virtual environments (test/local)
+venv_test/
+venv_c2s_test/
+
+# Model storage directories (saved locally)
+models/
+saved_models/
+checkpoints/
+.cache/
+
 
 ###########################################################
 ## BEGIN PYTHON BOILERPLATE GITIGNORE
@@ -182,3 +192,6 @@ notebooks
 scripts
 tutorials/wandb
 example_*.py
+
+# Snyk Security Extension - AI Rules (auto-generated)
+.github\instructions\snyk_rules.instructions.md

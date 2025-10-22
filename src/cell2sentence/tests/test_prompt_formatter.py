@@ -5,6 +5,7 @@
 
 # Python built-in libraries
 import json
+import tempfile
 from pathlib import Path
 
 # Third-party libraries
@@ -31,7 +32,8 @@ class TestCellTypePredictionPromptFormattingOnImmuneCells:
     def setup_method(self):
         # Read in immune tissue data
         adata = sc.read_h5ad(HERE / 'immune_tissue_10cells.h5ad')
-        save_dir = "/home/sr2464/scratch/C2S_Files/c2s_api_testing"
+        self.temp_dir = tempfile.mkdtemp()
+        save_dir = self.temp_dir
         save_name = "immune_tissue_10cells_csdata_arrow"
         
         # Define columns of adata.obs which we want to keep in cell sentence dataset
@@ -60,6 +62,13 @@ class TestCellTypePredictionPromptFormattingOnImmuneCells:
         top_k_genes = 10  # up to 10 genes
         prompt_formatter = C2SPromptFormatter(task=task, top_k_genes=top_k_genes)
         self.formatted_hf_ds = prompt_formatter.format_hf_ds(hf_ds)
+    
+    def teardown_method(self):
+        # Clean up temporary directory
+        import shutil
+        import os
+        if hasattr(self, 'temp_dir') and os.path.exists(self.temp_dir):
+            shutil.rmtree(self.temp_dir)
         
     def test_formatted_hf_ds_created_correctly(self):
         assert type(self.formatted_hf_ds) == Dataset
@@ -90,7 +99,8 @@ class TestCellConditionalGenerationPromptFormattingOnImmuneCells:
     def setup_method(self):
         # Read in dummy adata object
         adata = sc.read_h5ad(HERE / 'immune_tissue_10cells.h5ad')
-        save_dir = "/home/sr2464/scratch/C2S_Files/c2s_api_testing"
+        self.temp_dir = tempfile.mkdtemp()
+        save_dir = self.temp_dir
         save_name = "immune_tissue_10cells_csdata_arrow"
         
         # Define columns of adata.obs which we want to keep in cell sentence dataset
@@ -119,6 +129,13 @@ class TestCellConditionalGenerationPromptFormattingOnImmuneCells:
         top_k_genes = 10  # up to 10 genes
         prompt_formatter = C2SPromptFormatter(task=task, top_k_genes=top_k_genes)
         self.formatted_hf_ds = prompt_formatter.format_hf_ds(hf_ds)
+    
+    def teardown_method(self):
+        # Clean up temporary directory
+        import shutil
+        import os
+        if hasattr(self, 'temp_dir') and os.path.exists(self.temp_dir):
+            shutil.rmtree(self.temp_dir)
         
     def test_formatted_hf_ds_columns_and_num_samples_are_correct(self):
         assert type(self.formatted_hf_ds) == Dataset

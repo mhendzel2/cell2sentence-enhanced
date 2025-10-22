@@ -7,6 +7,7 @@
 import os
 import math
 import random
+import tempfile
 from pathlib import Path
 from collections import OrderedDict
 
@@ -33,7 +34,8 @@ class TestCoreWorkflowOnDummyAdata:
     def setup_method(self):
         # Read in dummy adata object
         adata = sc.read_csv(HERE / 'small_data.csv').T
-        self.save_dir = "/home/sr2464/scratch/C2S_Files/c2s_api_testing/small_data_HF_ds"
+        self.temp_dir = tempfile.mkdtemp()
+        self.save_dir = self.temp_dir
         self.save_name = "test_csdata_arrow"
         
         # Create CSData object
@@ -51,6 +53,12 @@ class TestCoreWorkflowOnDummyAdata:
             dataset_backend="arrow"
         )
         self.cell_sentences = self.csdata.get_sentence_strings()
+    
+    def teardown_method(self):
+        # Clean up temporary directory
+        import shutil
+        if hasattr(self, 'temp_dir') and os.path.exists(self.temp_dir):
+            shutil.rmtree(self.temp_dir)
         
     def test_csdata_string_representation(self):
         assert 'CSData' in (str(self.csdata) + '')
@@ -90,7 +98,8 @@ class TestMultipleArrowDatasetWorkflowOnDummyAdata:
         # Read in multiple dummy adata objects
         adata1 = sc.read_csv(HERE / 'small_data.csv').T
         adata2 = sc.read_csv(HERE / 'small_data_diffgenes.csv').T
-        self.save_dir = "/home/sr2464/scratch/C2S_Files/c2s_api_testing/small_data_HF_ds"
+        self.temp_dir = tempfile.mkdtemp()
+        self.save_dir = self.temp_dir
         self.save_name = "test_csdata_arrow"
         
         # Create CSData object
@@ -115,6 +124,12 @@ class TestMultipleArrowDatasetWorkflowOnDummyAdata:
             dataset_backend="arrow"
         )
         self.cell_sentences = self.csdata.get_sentence_strings()
+    
+    def teardown_method(self):
+        # Clean up temporary directory
+        import shutil
+        if hasattr(self, 'temp_dir') and os.path.exists(self.temp_dir):
+            shutil.rmtree(self.temp_dir)
         
     def test_csdata_string_representation(self):
         assert 'CSData' in (str(self.csdata) + '')
@@ -161,7 +176,8 @@ class TestCoreWorkflowOnImmuneTissueDataSubset:
         # Domínguez Conde, C., et al. "Cross-tissue immune cell analysis reveals tissue-specific 
         #  features in humans." Science 376.6594 (2022): ea
         adata = sc.read_h5ad(HERE / 'immune_tissue_10cells.h5ad')
-        self.save_dir = "/home/sr2464/scratch/C2S_Files/c2s_api_testing"
+        self.temp_dir = tempfile.mkdtemp()
+        self.save_dir = self.temp_dir
         self.save_name = "immune_tissue_10cells_csdata_arrow"
         
         # Define columns of adata.obs which we want to keep in cell sentence dataset
@@ -182,6 +198,12 @@ class TestCoreWorkflowOnImmuneTissueDataSubset:
             dataset_backend="arrow"
         )
         self.cell_sentences = self.csdata.get_sentence_strings()
+    
+    def teardown_method(self):
+        # Clean up temporary directory
+        import shutil
+        if hasattr(self, 'temp_dir') and os.path.exists(self.temp_dir):
+            shutil.rmtree(self.temp_dir)
         
     def test_csdata_string_representation(self):
         assert 'CSData' in (str(self.csdata) + '')
