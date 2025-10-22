@@ -1,0 +1,75 @@
+# Cell2Sentence Enhanced Configuration File
+# This file contains default settings for Cell2Sentence workflows
+
+# Model Configuration
+model:
+  # Default model for cell type prediction
+  name: "vandijklab/C2S-Pythia-410m-cell-type-prediction"
+  # Local directory to cache downloaded models
+  cache_dir: "./models"
+  # Device to use (auto, cpu, cuda)
+  device: "auto"
+
+# Data Configuration
+data:
+  # Input data path (H5AD format)
+  input_path: "data/raw_counts.h5ad"
+  # Output path for processed data
+  output_path: "data/processed.h5ad"
+  # Temporary directory for intermediate files
+  temp_dir: "./temp"
+
+# Preprocessing Configuration
+preprocessing:
+  # Minimum genes per cell (cells with fewer genes will be filtered)
+  min_genes: 200
+  # Minimum cells per gene (genes expressed in fewer cells will be filtered)
+  min_cells: 3
+  # Normalization method (log10, log1p, or none)
+  normalize_method: "log10"
+  # Target sum for normalization (typically 10000)
+  target_sum: 10000
+  # Maximum mitochondrial gene percentage (for quality control)
+  max_mito_percent: 20
+  # Maximum total counts per cell
+  max_total_counts: 30000
+
+# Task Configuration
+tasks:
+  # List of tasks to perform
+  - "cell_type_prediction"
+  # - "cell_generation"
+  # - "embedding"
+
+# Prediction Configuration
+prediction:
+  # Batch size for inference
+  batch_size: 32
+  # Maximum sequence length
+  max_length: 512
+  # Temperature for generation tasks
+  temperature: 1.0
+  # Number of cells to generate (for generation tasks)
+  num_generate: 10
+
+# Output Configuration
+output:
+  # Save predictions as CSV
+  save_predictions: true
+  # Save embeddings as NPZ
+  save_embeddings: false
+  # Save processed data
+  save_processed_data: true
+  # Visualization options
+  create_plots: true
+
+# Advanced Configuration
+advanced:
+  # Use flash attention (if available)
+  use_flash_attention: false
+  # Number of CPU cores to use
+  num_workers: 4
+  # Random seed for reproducibility
+  random_seed: 42
+  # Logging level (DEBUG, INFO, WARNING, ERROR)
+  log_level: "INFO"
